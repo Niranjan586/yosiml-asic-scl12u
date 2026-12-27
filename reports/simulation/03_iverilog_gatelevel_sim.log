@@ -1,0 +1,11 @@
+VCD info: dumpfile tb_yosiml_sys.vcd opened for output.
+PASS: Reset outputs verified
+PASS: Gate-level framing_error asserted on bad stop bit
+PASS: Gate-level packet_error asserted on bad checksum
+PASS: Gate-level packet_error asserted on +300 out-of-range
+PASS: Gate-level valid temperature packet accepted cleanly
+========================================
+GATE-LEVEL SYNTHESIS SIM: Passed=5 Failed=0
+OVERALL RESULT: PASS
+========================================
+/home/niranjan-r/OpenLane/designs/YosiML/4B_synthesis_netlist_sim/tb_yosiml_sys.v:158: $finish called at 13980350000 (1ps)

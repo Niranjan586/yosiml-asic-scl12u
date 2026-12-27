@@ -1,0 +1,11 @@
+VCD info: dumpfile tb_yosiml_post.vcd opened for output.
+PASS: Post-layout reset outputs verified
+PASS: Post-layout framing_error asserted on bad stop bit
+PASS: Post-layout packet_error asserted on bad checksum
+PASS: Post-layout packet_error asserted on +300 out-of-range
+PASS: Post-layout valid temperature packet accepted cleanly
+========================================
+POST-LAYOUT SDF SIM: Passed=5 Failed=0
+OVERALL RESULT: PASS
+========================================
+/home/niranjan-r/OpenLane/designs/YosiML/6_iverilog_postlayout/tb_yosiml_post.v:162: $finish called at 13980350000 (1ps)

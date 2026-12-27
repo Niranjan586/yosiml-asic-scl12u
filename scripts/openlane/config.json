@@ -1,0 +1,17 @@
+{
+    "DESIGN_NAME": "yosiml",
+    "DESIGN_TOP_CELL_NAME": "yosiml_top",
+    "VERILOG_FILES": [
+        "dir::1_RTL/*.v"
+    ],
+    "DIE_AREA": "0 0 4390.2 4390.2",
+    "CORE_AREA": "54.6 97.4 4334.4 4335.0",
+    "PLACE_SITE": "CORE",
+    "CLOCK_PERIOD": 100.0,
+    "CLOCK_PORT": "clk",
+    "CLOCK_NET": "clk",
+    "RUN_CTS": true,
+    "PL_TARGET_DENSITY": 0.36,
+    "FP_PIN_ORDER_CFG": "dir::pin_order.cfg",
+    "FP_PDN_SKIPTRIM": true
+}

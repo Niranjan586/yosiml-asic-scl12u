@@ -1,0 +1,10 @@
+cc1da68a78b9f1042a514c0c719d0142  OS0024_YosiML_05122026_V0.gds
+
+File Name    : OS0024_YosiML_05122026_V0.gds
+Silicon No.  : OS0024
+Top Cell     : OS0024
+Design Name  : YosiML
+Technology   : SCL 1.2 um CMOS (scl_c1d)
+Size (Bytes) : 5623790
+MD5 Checksum : cc1da68a78b9f1042a514c0c719d0142
+CRC Checksum : 918433269

@@ -1,0 +1,382 @@
+=== YosiML Pre-Layout RTL Testbench Execution Log ===
+
+--- Running display_formatter_tb ---
+
+================================
+ YosiML DISPLAY PACKET TEST
+================================
+PASS: Byte 0 | Expected=5a Received=5a
+PASS: Byte 1 | Expected=00 Received=00
+PASS: Byte 2 | Expected=08 Received=08
+PASS: Byte 3 | Expected=00 Received=00
+PASS: Byte 4 | Expected=0c Received=0c
+PASS: Byte 5 | Expected=00 Received=00
+PASS: Byte 6 | Expected=19 Received=19
+PASS: Byte 7 | Expected=00 Received=00
+PASS: Byte 8 | Expected=23 Received=23
+PASS: Byte 9 | Expected=00 Received=00
+PASS: Byte 10 | Expected=2a Received=2a
+PASS: Byte 11 | Expected=00 Received=00
+PASS: Byte 12 | Expected=08 Received=08
+PASS: Byte 13 | Expected=00 Received=00
+PASS: Byte 14 | Expected=2a Received=2a
+PASS: Byte 15 | Expected=02 Received=02
+PASS: Byte 16 | Expected=6e Received=6e
+
+================================
+ DISPLAY PACKET TEST SUMMARY
+================================
+Total bytes : 17
+Passed      : 17
+Failed      : 0
+OVERALL RESULT: PASS
+================================
+display_formatter_tb.v:206: $finish called at 7375000 (1ps)
+
+--- Running packet_parser_tb ---
+VCD info: dumpfile packet_parser.vcd opened for output.
+PASS:  temperature +25 | Temperature = 25
+PASS: temperature +100 | Temperature = 100
+PASS:  temperature -10 | Temperature = -10
+PASS: correct checksum | Packet rejected
+PASS: temperature +300 | Packet rejected
+
+================================
+     PACKET PARSER TEST SUMMARY
+================================
+Total tests : 5
+Passed      : 5
+Failed      : 0
+================================
+OVERALL RESULT: PASS
+
+packet_parser_tb.v:184: $finish called at 4501000 (1ps)
+
+--- Running temperature_classifier_tb ---
+VCD info: dumpfile temperature_classifier.vcd opened for output.
+
+--- BASIC CLASSIFICATION TESTS ---
+PASS: COLD classification | Code = 000
+PASS: NORMAL classification | Code = 001
+PASS: HOT classification | Code = 010
+PASS: VERY HOT classification | Code = 011
+PASS: Negative sample ABNORMAL | Code = 100
+PASS: All-zero SENSOR FAULT | Code = 101
+
+--- THRESHOLD BOUNDARY TESTS ---
+PASS: Boundary maximum 10 | Code = 000
+PASS: Boundary maximum 11 | Code = 001
+PASS: Boundary maximum 40 | Code = 001
+PASS: Boundary maximum 41 | Code = 010
+PASS: Boundary minimum 99 | Code = 010
+PASS: Boundary minimum 100 | Code = 011
+
+================================
+ TEMPERATURE CLASSIFIER SUMMARY
+================================
+Total tests : 12
+Passed      : 12
+Failed      : 0
+================================
+OVERALL RESULT: PASS
+================================
+
+temperature_classifier_tb.v:238: $finish called at 2900000 (1ps)
+
+--- Running temperature_sample_boundary_tb ---
+VCD info: dumpfile temperature_sample_boundary.vcd opened for output.
+PASS: T1 stores 25
+PASS: T2 accepted at exact timer boundary
+
+================================
+ TIMER BOUNDARY TEST SUMMARY
+================================
+Passed: 2
+Failed: 0
+OVERALL RESULT: PASS
+================================
+temperature_sample_boundary_tb.v:119: $finish called at 851000 (1ps)
+
+--- Running temperature_sample_controller_tb ---
+VCD info: dumpfile temperature_sample_controller.vcd opened for output.
+
+TEST 1: First temperature sample
+PASS: T1 stores +25 | Value = 25
+
+TEST 2: Early reading before interval
+PASS: T2 remains unchanged | Value = 0
+
+TEST 3: Second temperature sample
+PASS: Invalid reading ignored | Value = 0
+PASS: T2 stores +40 | Value = 40
+
+TEST 4: Third temperature sample
+PASS: T3 stores +50 | Value = 50
+
+TEST 5: Fourth temperature sample
+PASS: T4 stores +60 | Value = 60
+
+TEST 6: Fifth temperature sample
+PASS: T5 stores -10 | Value = -10
+PASS: Batch completion signal asserted
+
+TEST 7: Next batch initialization
+PASS: Next batch stores T1 | Value = 75
+
+================================
+ SAMPLE CONTROLLER TEST SUMMARY
+================================
+Passed: 9
+Failed: 0
+================================
+OVERALL RESULT: PASS
+================================
+
+temperature_sample_controller_tb.v:259: $finish called at 5701000 (1ps)
+
+--- Running temperature_sample_missing_packet_tb ---
+VCD info: dumpfile temperature_sample_missing_packet.vcd opened for output.
+
+TEST 1: First temperature sample
+PASS: T1 stores 25 | Value = 25
+
+TEST 2: Missing temperature packet
+PASS: T2 remains unchanged while packet is missing | Value = 0
+PASS: Controller continues waiting | Value = 0
+
+TEST 3: Delayed temperature packet
+PASS: Delayed packet stored in T2 | Value = 30
+
+TEST 4: Sampling timer restarts
+PASS: Early T3 packet ignored | Value = 0
+PASS: T3 accepted after new interval | Value = 40
+
+================================
+ MISSING PACKET TEST SUMMARY
+================================
+Passed: 6
+Failed: 0
+OVERALL RESULT: PASS
+================================
+temperature_sample_missing_packet_tb.v:149: $finish called at 1851000 (1ps)
+
+--- Running temperature_sample_pulse_tb ---
+VCD info: dumpfile temperature_sample_pulse.vcd opened for output.
+PASS: batch_ready asserted after T5
+PASS: batch_ready returned LOW after one cycle
+PASS: batch_ready remains LOW
+PASS: batch_ready remains LOW
+PASS: batch_ready remains LOW
+
+================================
+ BATCH READY PULSE TEST SUMMARY
+================================
+Passed: 5
+Failed: 0
+OVERALL RESULT: PASS
+================================
+temperature_sample_pulse_tb.v:136: $finish called at 2851000 (1ps)
+
+--- Running temperature_sample_reset_tb ---
+VCD info: dumpfile temperature_sample_reset.vcd opened for output.
+
+TEST 1: Store first sample
+PASS: T1 stores 25 | Value = 25
+
+TEST 2: Store second sample
+PASS: T2 stores 30 | Value = 30
+
+TEST 3: Reset during batch
+PASS: T1 cleared | Value = 0
+PASS: T2 cleared | Value = 0
+PASS: T3 cleared | Value = 0
+PASS: T4 cleared | Value = 0
+PASS: T5 cleared | Value = 0
+PASS: batch_ready cleared
+
+TEST 4: Start fresh batch
+PASS: Fresh batch stores T1 | Value = 45
+PASS: Old T2 value remains cleared | Value = 0
+
+================================
+ RESET TEST SUMMARY
+================================
+Passed: 10
+Failed: 0
+OVERALL RESULT: PASS
+================================
+temperature_sample_reset_tb.v:152: $finish called at 1251000 (1ps)
+
+--- Running uart_rx_tb ---
+VCD info: dumpfile uart_rx.vcd opened for output.
+--------------------------------
+ YosiML UART RX TESTBENCH
+--------------------------------
+
+TEST 1: Sending 0xA5
+[992350000] RX VALID: Data = 0xa5
+TEST 1 PASSED
+
+TEST 2: Sending 0x55
+[2035350000] RX VALID: Data = 0x55
+TEST 2 PASSED
+
+TEST 3: Sending 0x00
+[3078350000] RX VALID: Data = 0x00
+TEST 3 PASSED
+
+TEST 4: Sending invalid stop bit
+[4121350000] FRAMING ERROR DETECTED
+TEST 4 PASSED
+
+--------------------------------
+ UART RX TEST SUMMARY
+--------------------------------
+Valid bytes received : 3
+Framing errors       : 1
+OVERALL RESULT: PASS
+--------------------------------
+uart_rx_tb.v:172: $finish called at 4175050000 (1ps)
+
+--- Running yosiml_checksum_error_tb ---
+VCD info: dumpfile sim/yosiml_checksum_error.vcd opened for output.
+PASS: Incorrect checksum detected
+PASS: Invalid packet was rejected
+PASS: Only valid packets were sampled
+PASS: Correct NORMAL classification
+
+================================
+ CHECKSUM ERROR TEST SUMMARY
+================================
+Passed: 4
+Failed: 0
+OVERALL RESULT: PASS
+================================
+yosiml_checksum_error_tb.v:197: $finish called at 353151000 (1ps)
+
+--- Running yosiml_classification_tb ---
+VCD info: dumpfile sim/yosiml_classification.vcd opened for output.
+
+==================================
+ YosiML CLASSIFICATION TEST
+==================================
+CASE 1: PASS | Result = 000
+CASE 2: PASS | Result = 010
+CASE 3: PASS | Result = 011
+CASE 4: PASS | Result = 100
+CASE 5: PASS | Result = 101
+
+==================================
+ CLASSIFICATION TEST SUMMARY
+==================================
+Passed: 5
+Failed: 0
+OVERALL RESULT: PASS
+==================================
+yosiml_classification_tb.v:188: $finish called at 1604551000 (1ps)
+
+--- Running yosiml_framing_error_tb ---
+VCD info: dumpfile sim/yosiml_framing_error.vcd opened for output.
+PASS: UART framing error detected
+PASS: Invalid UART byte not accepted
+PASS: Valid temperatures received correctly
+PASS: Correct NORMAL classification
+
+================================
+ UART FRAMING ERROR TEST
+================================
+Passed: 4
+Failed: 0
+OVERALL RESULT: PASS
+================================
+yosiml_framing_error_tb.v:252: $finish called at 330751000 (1ps)
+
+--- Running yosiml_range_error_tb ---
+VCD info: dumpfile sim/yosiml_range_error.vcd opened for output.
+PASS: +300 temperature rejected
+PASS: Out-of-range value not accepted
+PASS: Only valid temperatures sampled
+PASS: Correct NORMAL classification
+
+================================
+ YosiML RANGE ERROR TEST
+================================
+Passed: 4
+Failed: 0
+OVERALL RESULT: PASS
+================================
+yosiml_range_error_tb.v:223: $finish called at 353151000 (1ps)
+
+--- Running yosiml_rx_parser_tb ---
+VCD info: dumpfile yosiml_rx_parser.vcd opened for output.
+
+TEST 1: Positive temperature +25
+PASS: UART + Parser: +25 Celsius | Temperature = 25
+
+TEST 2: Positive temperature +100
+PASS: UART + Parser: +100 Celsius | Temperature = 100
+
+TEST 3: Negative temperature -10
+PASS: UART + Parser: -10 Celsius | Temperature = -10
+
+TEST 4: Incorrect checksum
+PASS: UART + Parser: Incorrect checksum | Packet rejected
+
+TEST 5: Out-of-range +300
+PASS: UART + Parser: Out-of-range +300 | Packet rejected
+
+================================
+ UART RX + PARSER TEST SUMMARY
+================================
+Total tests    : 5
+Passed         : 5
+Failed         : 0
+Framing errors : 0
+================================
+OVERALL RESULT: PASS
+================================
+
+yosiml_rx_parser_tb.v:368: $finish called at 21051852000 (1ps)
+
+--- Running yosiml_threshold_tb ---
+VCD info: dumpfile sim/yosiml_threshold.vcd opened for output.
+
+======================================
+ YosiML THRESHOLD BOUNDARY TEST
+======================================
+CASE 1: PASS | Temperature = 10 | Result = 000
+CASE 2: PASS | Temperature = 11 | Result = 001
+CASE 3: PASS | Temperature = 40 | Result = 001
+CASE 4: PASS | Temperature = 41 | Result = 010
+CASE 5: PASS | Temperature = 99 | Result = 010
+CASE 6: PASS | Temperature = 100 | Result = 011
+
+======================================
+ THRESHOLD TEST SUMMARY
+======================================
+Passed: 6
+Failed: 0
+OVERALL RESULT: PASS
+======================================
+yosiml_threshold_tb.v:236: $finish called at 1925351000 (1ps)
+
+--- Running yosiml_top_tb ---
+VCD info: dumpfile sim/yosiml_top.vcd opened for output.
+
+================================
+ YosiML TOP MODULE TEST
+================================
+T1 = 15
+T2 = 20
+T3 = 25
+T4 = 30
+T5 = 35
+Result code = 001
+PASS: Correct NORMAL classification
+PASS: No UART framing or packet errors
+
+Passed: 2
+Failed: 0
+OVERALL RESULT: PASS
+================================
+yosiml_top_tb.v:166: $finish called at 320651000 (1ps)

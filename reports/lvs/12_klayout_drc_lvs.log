@@ -1,0 +1,15 @@
+=== KLayout DRC Summary (drc.lydrc v1.1) ===
+Core DRC (yosiml_top_drc.txt): 0 total items | by cell: {}
+Interactive KLayout DRC (scl_drc.txt): 0 total items | by cell: {}
+Full-Chip Batch DRC (OS0024_YosiML_05122026_V0_drc.rpt): 279 total items | by cell: {'OS_SCL_logo': 275, 'frame5mmx5mm': 4}
+
+=== KLayout Full-Chip LVS Run (lvs.lylvs) ===
+2026-12-24 11:47:11 +0530: Starting running SCL C1D Klayout LVS runset on /home/niranjan-r/OpenLane/designs/YosiML/5_klayout/lvs_drc/OS0024_YosiML_05122026_V0.gds
+2026-12-24 11:47:11 +0530: deep mode is enabled.
+2026-12-24 11:47:11 +0530: Netlist file: OS0024.cdl
+2026-12-24 11:47:11 +0530: Extracted netlist file: OS0024_extracted.cir
+2026-12-24 11:47:11 +0530: Final report: OS0024.lvsdb
+2026-12-24 11:47:38 +0530: LVS Total Run time 27.083578 seconds
+2026-12-24 11:47:38 +0530: ==========================================
+2026-12-24 11:47:38 +0530: INFO : Congratulations! Netlists match.
+2026-12-24 11:47:38 +0530: ==========================================

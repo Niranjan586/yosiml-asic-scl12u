@@ -1,0 +1,30 @@
+name: RTL Simulation & GDSII Integrity Check
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Icarus Verilog
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog
+
+      - name: Compile and Run Top-Level RTL Simulation
+        run: |
+          mkdir -p /tmp/yosiml_sim/sim
+          iverilog -g2001 -o /tmp/yosiml_sim/yosiml_top.vvp rtl/*.v tb/prelayout/yosiml_top_tb.v
+          cd /tmp/yosiml_sim && vvp yosiml_top.vvp | tee sim.log
+          grep -q "OVERALL RESULT: PASS" /tmp/yosiml_sim/sim.log
+
+      - name: Verify Signoff GDSII MD5 Integrity
+        run: |
+          cd layout && md5sum -c OS0024_YosiML_05122026_V0_md5.txt

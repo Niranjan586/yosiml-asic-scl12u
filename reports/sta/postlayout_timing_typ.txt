@@ -1,0 +1,67 @@
+Startpoint: _2907_ (rising edge-triggered flip-flop clocked by core_clk')
+Endpoint: _2906_ (rising edge-triggered flip-flop clocked by core_clk')
+Path Group: core_clk
+Path Type: min
+
+  Delay    Time   Description
+---------------------------------------------------------
+  50.00   50.00   clock core_clk' (rise edge)
+   0.00   50.00   clock source latency
+   0.00   50.00 v clk (in)
+   0.31   50.31 ^ clkbuf_0_clk/OUT1 (INVR02)
+   1.24   51.55 v clkbuf_1_1__f_clk/OUT1 (INVR02)
+   1.27   52.82 ^ clkbuf_leaf_2_clk/OUT1 (INVR02)
+   0.00   52.82 ^ _2907_/C (DFPR11)
+   3.14   55.96 ^ _2907_/Q (DFPR11)
+   0.00   55.96 ^ _2906_/D (DFPR11)
+          55.96   data arrival time
+
+  50.00   50.00   clock core_clk' (rise edge)
+   0.00   50.00   clock source latency
+   0.00   50.00 v clk (in)
+   0.31   50.31 ^ clkbuf_0_clk/OUT1 (INVR02)
+   1.24   51.55 v clkbuf_1_1__f_clk/OUT1 (INVR02)
+   1.27   52.82 ^ clkbuf_leaf_3_clk/OUT1 (INVR02)
+   0.00   52.82 ^ _2906_/C (DFPR11)
+   1.00   53.82   clock uncertainty
+   0.00   53.82   clock reconvergence pessimism
+   0.54   54.36   library hold time
+          54.36   data required time
+---------------------------------------------------------
+          54.36   data required time
+         -55.96   data arrival time
+---------------------------------------------------------
+           1.60   slack (MET)
+
+
+Startpoint: _3155_ (rising edge-triggered flip-flop clocked by core_clk')
+Endpoint: result_code[0] (output port clocked by core_clk)
+Path Group: core_clk
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+  50.00   50.00   clock core_clk' (rise edge)
+   0.00   50.00   clock source latency
+   0.00   50.00 v clk (in)
+   0.31   50.31 ^ clkbuf_0_clk/OUT1 (INVR02)
+   1.13   51.44 v clkbuf_1_0__f_clk/OUT1 (INVR02)
+   1.24   52.68 ^ clkbuf_leaf_16_clk/OUT1 (INVR02)
+   0.00   52.68 ^ _3155_/C (DFCL11)
+   3.98   56.67 v _3155_/Q (DFCL11)
+   0.00   56.67 v result_code[0] (out)
+          56.67   data arrival time
+
+ 100.00  100.00   clock core_clk (rise edge)
+   0.00  100.00   clock network delay (propagated)
+  -1.00   99.00   clock uncertainty
+   0.00   99.00   clock reconvergence pessimism
+  -5.00   94.00   output external delay
+          94.00   data required time
+---------------------------------------------------------
+          94.00   data required time
+         -56.67   data arrival time
+---------------------------------------------------------
+          37.33   slack (MET)
+
+
