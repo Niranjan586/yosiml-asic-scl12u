@@ -31,22 +31,27 @@ A **real-time, UART-interfaced multi-sample temperature packet processor and cla
 
 ### 1. Full-Chip GDSII Layout (`5.0 × 5.0 mm`, Top Cell `OS0024`)
 <p align="center">
-  <img src="assets/02_chip_full_layout_annotated.png" width="48%" alt="Annotated Full Chip GDSII Layout"/>
-  <img src="assets/03_klayout_layout_view.png" width="48%" alt="KLayout Full Chip Layout View"/>
+  <img src="assets/01_chip_full_layout.png" width="48%" alt="Full Chip GDSII Layout"/>
+  <img src="assets/02_os0024_corner_detail.png" width="48%" alt="OS0024 Silicon Number and SCL Logo Corner Detail"/>
 </p>
 
-### 2. 5-Stage Architecture & OpenSTA / Cell Breakdown
+### 2. Core Standard-Cell Placement & OpenSTA / Cell Breakdown
 <p align="center">
-  <img src="assets/01_architecture_diagram.png" width="52%" alt="YosiML OS0024 Architecture Diagram"/>
-  <img src="assets/07_timing_and_cell_breakdown.png" width="46%" alt="YosiML Synthesis & OpenSTA Breakdown"/>
+  <img src="assets/02b_yosiml_core_cells.png" width="44%" alt="Core Standard Cells & Routing"/>
+  <img src="assets/07_timing_and_cell_breakdown.png" width="54%" alt="YosiML Synthesis & OpenSTA Breakdown"/>
 </p>
 
-### 3. Post-Layout Simulation Waveform
+### 3. Top-Level 5-Stage Architecture (`yosiml_top`)
+<p align="center">
+  <img src="assets/01_architecture_diagram.png" width="96%" alt="YosiML OS0024 Architecture Diagram"/>
+</p>
+
+### 4. Post-Layout Simulation Waveform
 <p align="center">
   <img src="assets/04_postlayout_waveform.png" width="94%" alt="Post-Layout Waveform"/>
 </p>
 
-### 4. KLayout Physical Signoff (`DRC` & Full-Chip `LVS`)
+### 5. KLayout Physical Signoff (`DRC` & Full-Chip `LVS`)
 <p align="center">
   <img src="assets/05_drc_lvs_terminal_verification.png" width="52%" alt="KLayout DRC and LVS Terminal Verification"/>
   <img src="assets/06_drc_lvs_marker_browser.png" width="45%" alt="KLayout Marker and Netlist Browser"/>
