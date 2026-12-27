@@ -69,7 +69,7 @@ yosiml-asic-scl12u/
 ├── scripts/
 │   ├── openlane/             # config.json, pin_order.cfg, SDC & OpenLane/OpenROAD TCL scripts
 │   └── klayout/              # def2gds.py, verilog2spice.py, fix_drc_vias.py, integrate_padframe.py
-├── layout/                   # Signoff GDSII (OS0024_YosiML_05122026_V0.gds) & MD5 checksum
+├── layout/                   # Signoff & core GDSII (OS0024_YosiML_05122026_V0.gds, yosiml_top.gds), DRC & MD5
 └── reports/                  # Yosys synthesis log, OpenSTA timing/power, DRC/LVS & simulation logs
 ```
 
